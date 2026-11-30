@@ -3,6 +3,10 @@ name: Build WSLDVCPlugin
 on:
   workflow_dispatch:
 
+env:
+  WSLG_REPO: https://github.com/neariot/wslg.git
+  WSLG_REF: fix/ios-unicode-input
+
 permissions:
   contents: write
 
@@ -14,7 +18,7 @@ jobs:
     steps:
       - name: 克隆 WSLDVCPlugin 源码
         shell: bash
-        run: git clone --branch feature/IME https://github.com/baiiiii/wslg.git wslg
+        run: git clone --branch "$WSLG_REF" "$WSLG_REPO" wslg
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
