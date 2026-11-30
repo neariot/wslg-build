@@ -5,7 +5,7 @@ on:
 
 env:
   WSLG_TAG: v1.0.79
-  WESTON_REF: feature/XIM
+  WESTON_REF: b1e89b3844f13a8fabfe0ff08c4116277ad27df0
   FREERDP_REF: working
   PULSEAUDIO_REF: c33051f2296af748ac5cd13e51abfac4d129e4c7
   MESA_REF: mesa-23.1.0
