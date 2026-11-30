@@ -35,13 +35,14 @@ jobs:
           git clone --branch "$WSLG_TAG" --depth 1 https://github.com/microsoft/wslg.git wslg
           cd wslg
 
-          git clone https://github.com/baiiiii/weston-mirror      vendor/weston
+          git clone --no-checkout https://github.com/baiiiii/weston-mirror vendor/weston
           git clone https://github.com/microsoft/FreeRDP-mirror     vendor/FreeRDP
           git clone https://github.com/microsoft/PulseAudio-mirror  vendor/pulseaudio
           git clone -b "$DIRECTX_REF" https://github.com/microsoft/DirectX-Headers.git vendor/DirectX-Headers-1.0
           git clone -b "$MESA_REF"    https://gitlab.freedesktop.org/mesa/mesa.git     vendor/mesa
 
-          git -C vendor/weston     checkout "$WESTON_REF"
+          git -C vendor/weston fetch --depth=1 origin "$WESTON_REF"
+          git -C vendor/weston checkout --detach FETCH_HEAD
           git -C vendor/FreeRDP    checkout "$FREERDP_REF"
           git -C vendor/pulseaudio checkout "$PULSEAUDIO_REF"
 
